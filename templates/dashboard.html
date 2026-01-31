@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="main-content">
+    <h1>Live Analysis Feed</h1>
+    
+    <img src="{{ url_for('video_feed') }}" class="video-feed" width="640" height="480">
+    
+    <div class="controls">
+        <form action="{{ url_for('snapshot') }}" method="POST">
+            <button class="btn-dynamic">Take Snapshot</button>
+        </form>
+    </div>
+
+    <a href="{{ url_for('logout') }}" class="btn-dynamic btn-logout">Logout</a>
+</div>
+{% endblock %}

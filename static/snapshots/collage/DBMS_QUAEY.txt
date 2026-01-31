@@ -1,0 +1,154 @@
+Enter password:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 2
+Server version: 5.5.8-log MySQL Community Server (GPL)
+
+Copyright (c) 2000, 2010, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| foodzoon           |
+| mpgia3             |
+| mysql              |
+| performance_schema |
+| test               |
++--------------------+
+6 rows in set (0.00 sec)
+
+mysql> use mpgia3;
+Database changed
+mysql> show tables;
++------------------+
+| Tables_in_mpgia3 |
++------------------+
+| employee         |
+| student          |
+| student_info     |
++------------------+
+3 rows in set (0.02 sec)
+
+mysql> select * from employee;
+Empty set (0.00 sec)
+
+mysql> desc table employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'table employee' at line 1
+mysql> dsce table employee;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'dsce table employee' at line 1
+mysql> desc employee;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| eid         | varchar(6)  | NO   | PRI | NULL    |       |
+| ename       | varchar(20) | YES  |     | NULL    |       |
+| phone       | bigint(12)  | YES  |     | NULL    |       |
+| designation | varchar(20) | YES  |     | NULL    |       |
+| salary      | int(7)      | YES  |     | NULL    |       |
+| address     | varchar(20) | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+6 rows in set (0.01 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| foodzoon           |
+| mpgia3             |
+| mysql              |
+| performance_schema |
+| test               |
++--------------------+
+6 rows in set (0.00 sec)
+
+mysql> use mpgia3;
+Database changed
+mysql> create table employee_1
+    -> (
+    -> emp_id int (5) primary key,
+    -> Ename varchar(30),
+    -> Address varchar(30)
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> create table department
+    -> (
+    -> dep_id int(5) primary key,
+    -> Dname varchar (30),
+    -> emp_id int(5)
+    -> );
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> insert into employee_1 values(1,'akash','lucknow');
+Query OK, 1 row affected (0.00 sec)
+
+mysql>
+mysql> insert into employee_1 values(2,'rishabh','delhi');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into employee_1 values(3,'abhay','kanpur');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into employee_1 values(4,'prateek','kannoj');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into employee_1 values(5,'shubham','uk');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into department values(1001,'hr',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into department values(1002,'com app',4);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> insert into department values(1003,'com sci',4);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> select * from employee_1;
++--------+---------+---------+
+| emp_id | Ename   | Address |
++--------+---------+---------+
+|      1 | akash   | lucknow |
+|      2 | rishabh | delhi   |
+|      3 | abhay   | kanpur  |
+|      4 | prateek | kannoj  |
+|      5 | shubham | uk      |
++--------+---------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select * from department;
++--------+---------+--------+
+| dep_id | Dname   | emp_id |
++--------+---------+--------+
+|   1001 | hr      |      1 |
+|   1002 | com app |      4 |
+|   1003 | com sci |      4 |
++--------+---------+--------+
+3 rows in set (0.00 sec)
+
+mysql> select ename,dname from employee_1 natural join department;
++---------+---------+
+| ename   | dname   |
++---------+---------+
+| akash   | hr      |
+| prateek | com app |
+| prateek | com sci |
++---------+---------+
+3 rows in set (0.01 sec)
+
+mysql>
+
+
+
+
+
+
+
